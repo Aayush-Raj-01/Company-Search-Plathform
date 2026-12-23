@@ -322,7 +322,8 @@ describe('App integration', () => {
     ).toBe('card');
   });
 
-  it('switches Light, Dark, and System themes and persists choice', async () => {
+  it('defaults to Light theme and switches Light, Dark, and System themes with persistence', async () => {
+    mockMatchMedia(true, true);
     mockFetchCsv(realCsvText);
     const user = userEvent.setup();
     render(<App />);
@@ -332,6 +333,11 @@ describe('App integration', () => {
     });
 
     const themeGroup = screen.getByRole('group', { name: 'Color theme' });
+    expect(document.documentElement.dataset.theme).toBe('light');
+    expect(
+      within(themeGroup).getByRole('button', { name: 'Light theme' }),
+    ).toHaveAttribute('aria-pressed', 'true');
+
     await user.click(within(themeGroup).getByRole('button', { name: 'Dark theme' }));
     expect(document.documentElement.dataset.theme).toBe('dark');
     expect(window.localStorage.getItem('compfil-theme')).toBe('dark');
@@ -341,6 +347,7 @@ describe('App integration', () => {
     expect(window.localStorage.getItem('compfil-theme')).toBe('light');
 
     await user.click(within(themeGroup).getByRole('button', { name: 'System theme' }));
+    expect(document.documentElement.dataset.theme).toBe('dark');
     expect(window.localStorage.getItem('compfil-theme')).toBe('system');
   });
 

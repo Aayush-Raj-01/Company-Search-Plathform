@@ -4,7 +4,7 @@ import type { ResolvedTheme, ThemePreference } from '../types/company.ts';
 const THEME_STORAGE_KEY = 'compfil-theme';
 
 function readStoredPreference(): ThemePreference {
-  if (typeof window === 'undefined') return 'system';
+  if (typeof window === 'undefined') return 'light';
   try {
     const raw = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (raw === 'light' || raw === 'dark' || raw === 'system') {
@@ -13,7 +13,7 @@ function readStoredPreference(): ThemePreference {
   } catch {
     // storage disabled
   }
-  return 'system';
+  return 'light';
 }
 
 function getSystemTheme(): ResolvedTheme {
