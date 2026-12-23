@@ -1,0 +1,220 @@
+/*
+ * COMPFIL Company Search — Shared Design Tokens (Light & Dark)
+ *
+ * All surface, text, border, brand, semantic status, and shadow values are
+ * driven from these tokens so both themes stay synchronized and meet WCAG AA+.
+ */
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Layered light surfaces */
+  --color-bg: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #eff1f4;
+  --color-surface-inset: #f4f5f8;
+  --color-surface-hover: #f8f9fb;
+  --color-surface-elevated: #ffffff;
+  --color-input-bg: #ffffff;
+
+  /* Borders */
+  --color-border: #e3e6ec;
+  --color-border-strong: #c7cdd8;
+  --color-border-subtle: #eceef2;
+
+  /* Typography */
+  --color-text: #111827;
+  --color-text-secondary: #374151;
+  --color-text-muted: #4b5563;
+  --color-text-subtle: #52525b;
+
+  /* Brand & interactive accents */
+  --color-brand-mark: #111827;
+  --color-brand: #18181b;
+  --color-brand-hover: #2c2c31;
+  --color-brand-contrast: #ffffff;
+  --color-brand-soft: #e8eef6;
+  --color-brand-soft-border: #c3d2e6;
+  --color-brand-soft-text: #16324f;
+  --color-brand-soft-hover: rgba(22, 50, 79, 0.12);
+  --color-brand-ring: rgba(24, 24, 27, 0.14);
+
+  /* Logo filter (keeps dark transparent mark crisp in both themes) */
+  --logo-filter: none;
+
+  /* Semantic status badges & left accent bars (always paired with text + icon) */
+  --color-status-active-bg: #edf7f1;
+  --color-status-active-border: #b7e0c8;
+  --color-status-active-text: #155e3c;
+  --color-status-active-bar: #228457;
+
+  --color-status-strike-bg: #fdf2f3;
+  --color-status-strike-border: #f0c4ca;
+  --color-status-strike-text: #8a2432;
+  --color-status-strike-bar: #bd3b4d;
+
+  --color-status-amalg-bg: #f0f5fb;
+  --color-status-amalg-border: #c2d6ec;
+  --color-status-amalg-text: #1f4b78;
+  --color-status-amalg-bar: #356fa8;
+
+  --color-status-liq-bg: #fdf6eb;
+  --color-status-liq-border: #eccfa3;
+  --color-status-liq-text: #7c4a0a;
+  --color-status-liq-bar: #b67217;
+
+  --color-status-neutral-bg: #f3f4f6;
+  --color-status-neutral-border: #d1d5db;
+  --color-status-neutral-text: #374151;
+  --color-status-neutral-bar: #6b7280;
+
+  /* Alerts & overlays */
+  --color-warning-bg: #fdf6eb;
+  --color-warning-border: #eccfa3;
+  --color-warning-text: #7c4a0a;
+
+  --color-danger-bg: #fdf2f3;
+  --color-danger-border: #f0c4ca;
+  --color-danger-text: #8a2432;
+
+  --color-overlay: rgba(17, 24, 39, 0.38);
+
+  /* Row hover / focus pill (inverted dark pill in Light theme) */
+  --color-row-hover-bg: #18181b;
+  --color-row-hover-text: #f8fafc;
+  --color-row-hover-secondary: #e2e8f0;
+  --color-row-hover-muted: #cbd5e1;
+  --color-row-hover-highlight-bg: rgba(255, 255, 255, 0.16);
+  --color-row-hover-highlight-text: #ffffff;
+  --color-row-hover-pill-bg: rgba(255, 255, 255, 0.11);
+  --color-row-hover-pill-border: rgba(255, 255, 255, 0.22);
+  --color-row-hover-pill-text: #f1f5f9;
+
+  /* Shimmer */
+  --color-shimmer-base: #eceef2;
+  --color-shimmer-highlight: #f8f9fb;
+
+  /* Typography */
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Roboto Mono',
+    Menlo, Monaco, Consolas, monospace;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* Shadows */
+  --shadow-input: 0 1px 2px rgba(17, 24, 39, 0.04);
+  --shadow-card-hover: 0 4px 12px rgba(17, 24, 39, 0.06);
+  --shadow-popover: 0 10px 28px rgba(17, 24, 39, 0.12),
+    0 2px 6px rgba(17, 24, 39, 0.06);
+  --shadow-drawer: -8px 0 32px rgba(17, 24, 39, 0.14);
+  --shadow-sheet: 0 -8px 32px rgba(17, 24, 39, 0.16);
+
+  /* Layout */
+  --container-max: 1280px;
+  --header-height: 54px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Layered neutral obsidian-zinc surfaces (true physical depth, zero muddy navy cast) */
+  --color-bg: #09090b;
+  --color-surface: #121215;
+  --color-surface-subtle: #1c1c21;
+  --color-surface-inset: #0e0e11;
+  --color-surface-hover: #1a1a1f;
+  --color-surface-elevated: #17171b;
+  --color-input-bg: #0d0d10;
+
+  /* Crisp neutral hairlines */
+  --color-border: #27272d;
+  --color-border-strong: #3c3c46;
+  --color-border-subtle: #1e1e24;
+
+  /* High-legibility neutral typography */
+  --color-text: #fafafa;
+  --color-text-secondary: #d4d4d8;
+  --color-text-muted: #a1a1aa;
+  --color-text-subtle: #8b8b94;
+
+  /* Brand & interactive accents */
+  --color-brand-mark: #fafafa;
+  --color-brand: #fafafa;
+  --color-brand-hover: #e4e4e7;
+  --color-brand-contrast: #09090b;
+  --color-brand-soft: #172a46;
+  --color-brand-soft-border: #2c4c7a;
+  --color-brand-soft-text: #dbeafe;
+  --color-brand-soft-hover: rgba(219, 234, 254, 0.16);
+  --color-brand-ring: rgba(250, 250, 250, 0.18);
+
+  /* Invert dark PNG mark cleanly to crisp white */
+  --logo-filter: brightness(0) invert(1);
+
+  /* Crisp semantic status badges (AA+ / AAA luminous tints on obsidian) */
+  --color-status-active-bg: #0b2419;
+  --color-status-active-border: #1a5c3d;
+  --color-status-active-text: #6ee7b7;
+  --color-status-active-bar: #34d399;
+
+  --color-status-strike-bg: #2a1116;
+  --color-status-strike-border: #6e2431;
+  --color-status-strike-text: #fda4af;
+  --color-status-strike-bar: #fb7185;
+
+  --color-status-amalg-bg: #0f2138;
+  --color-status-amalg-border: #255084;
+  --color-status-amalg-text: #93c5fd;
+  --color-status-amalg-bar: #60a5fa;
+
+  --color-status-liq-bg: #281d0a;
+  --color-status-liq-border: #6d4c14;
+  --color-status-liq-text: #fcd34d;
+  --color-status-liq-bar: #fbbf24;
+
+  --color-status-neutral-bg: #1f1f24;
+  --color-status-neutral-border: #34343d;
+  --color-status-neutral-text: #d4d4d8;
+  --color-status-neutral-bar: #a1a1aa;
+
+  /* Alerts & overlays */
+  --color-warning-bg: #281d0a;
+  --color-warning-border: #6d4c14;
+  --color-warning-text: #fcd34d;
+
+  --color-danger-bg: #2a1116;
+  --color-danger-border: #6e2431;
+  --color-danger-text: #fda4af;
+
+  --color-overlay: rgba(0, 0, 0, 0.72);
+
+  /* Row hover / focus pill (elevated graphite pill in Dark theme) */
+  --color-row-hover-bg: #24242b;
+  --color-row-hover-text: #ffffff;
+  --color-row-hover-secondary: #e4e4e7;
+  --color-row-hover-muted: #c4c4cc;
+  --color-row-hover-highlight-bg: #27446d;
+  --color-row-hover-highlight-text: #ffffff;
+  --color-row-hover-pill-bg: rgba(255, 255, 255, 0.08);
+  --color-row-hover-pill-border: rgba(255, 255, 255, 0.18);
+  --color-row-hover-pill-text: #f4f4f5;
+
+  /* Shimmer */
+  --color-shimmer-base: #1c1c21;
+  --color-shimmer-highlight: #27272f;
+
+  /* Shadows with subtle top-edge sheen for dark elevation */
+  --shadow-input: inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-card-hover: 0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 8px 24px rgba(0, 0, 0, 0.55);
+  --shadow-popover: 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 18px 44px rgba(0, 0, 0, 0.7);
+  --shadow-drawer: -16px 0 48px rgba(0, 0, 0, 0.75);
+  --shadow-sheet: 0 -12px 44px rgba(0, 0, 0, 0.75);
+}

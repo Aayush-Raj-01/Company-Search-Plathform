@@ -1,0 +1,232 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import './styles/tokens.css';
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    overflow-x: hidden;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  button,
+  select,
+  input {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+.brand-logo-mark {
+  filter: var(--logo-filter);
+  transition: filter 180ms ease;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.cin-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.015em;
+}
+
+.search-highlight {
+  background-color: var(--color-brand-soft);
+  color: var(--color-brand-soft-text);
+  border-radius: 2px;
+  padding: 0 2px;
+  margin: 0 -1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  font-weight: 600;
+}
+
+/* Subtle interactive press & surface transitions */
+.interactive-press {
+  transition:
+    transform 120ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.interactive-press:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.company-card {
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.company-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.company-card:active {
+  transform: translateY(0) scale(0.992);
+}
+
+/* Signature dark hover/focus pill on Line-view table rows */
+.company-row td {
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.company-row:hover td,
+.company-row:focus-visible td {
+  background-color: var(--color-row-hover-bg);
+  border-bottom-color: transparent;
+  color: var(--color-row-hover-secondary);
+}
+
+.company-row:has(+ .company-row:hover) td,
+.company-row:has(+ .company-row:focus-visible) td {
+  border-bottom-color: transparent;
+}
+
+.company-row:hover td:first-child,
+.company-row:focus-visible td:first-child {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.company-row:hover td:last-child,
+.company-row:focus-visible td:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.company-row:hover .row-primary,
+.company-row:focus-visible .row-primary {
+  color: var(--color-row-hover-text);
+}
+
+.company-row:hover .row-muted,
+.company-row:focus-visible .row-muted {
+  color: var(--color-row-hover-muted);
+}
+
+.company-row:hover .search-highlight,
+.company-row:focus-visible .search-highlight {
+  background-color: var(--color-row-hover-highlight-bg);
+  color: var(--color-row-hover-highlight-text);
+}
+
+.company-row:hover .row-match-pill,
+.company-row:focus-visible .row-match-pill {
+  background-color: var(--color-row-hover-pill-bg);
+  border-color: var(--color-row-hover-pill-border);
+  color: var(--color-row-hover-pill-text);
+}
+
+.company-row:hover .status-badge,
+.company-row:focus-visible .status-badge {
+  background-color: var(--color-row-hover-pill-bg) !important;
+  border-color: var(--color-row-hover-pill-border) !important;
+  color: var(--color-row-hover-text) !important;
+}
+
+/* Crisp ring lift on hovered pill row in Dark mode */
+:root[data-theme='dark'] .company-row:hover td:first-child,
+:root[data-theme='dark'] .company-row:focus-visible td:first-child {
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme='dark'] .company-row:hover td:not(:first-child):not(:last-child),
+:root[data-theme='dark'] .company-row:focus-visible td:not(:first-child):not(:last-child) {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme='dark'] .company-row:hover td:last-child,
+:root[data-theme='dark'] .company-row:focus-visible td:last-child {
+  box-shadow: inset -1px 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.company-row:focus-visible {
+  outline: none;
+}
+
+/* Shimmering loading skeleton (GPU background-position animation) */
+@keyframes compfil-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-shimmer-base) 25%,
+    var(--color-shimmer-highlight) 50%,
+    var(--color-shimmer-base) 75%
+  );
+  background-size: 200% 100%;
+  animation: compfil-shimmer 1.35s ease-in-out infinite;
+}
+
+/* Branded loader subtle pulse */
+@keyframes compfil-mark-pulse {
+  0%,
+  100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.94);
+  }
+}
+
+.loader-mark-pulse {
+  animation: compfil-mark-pulse 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .company-card:hover,
+  .interactive-press:active:not(:disabled) {
+    transform: none !important;
+  }
+}

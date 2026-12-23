@@ -1,0 +1,58 @@
+import type { CompanyRecord } from '../types/company.ts';
+
+export const SYNTHETIC_CSV_MALFORMED = [
+  'company_number,name,old_name,state,incorporated,status,paid_up_capital_inr',
+  'U11111MH2020PTC000001,"Acme, Exports & Co. Private Limited","Old Acme Pvt Ltd",Maharashtra,2020-01-15,Active,12500000',
+  ',,,,,,',
+  '   ,   ,   ,   ,   ,   ,   ',
+  'U22222DL2019PTC000002,Broken Row Only Three Columns',
+  ',Missing CIN Company,,Karnataka,2018-06-20,Active,500000',
+  'U33333TN2015PLC000003,,,Tamil Nadu,2015-03-10,Strike Off,not-a-number',
+  ',,,Kerala,2010-10-10,Active,100000',
+  'U44444WB2021PTC000004,"Café & Résumé Technologies Private Limited",,West Bengal,2021-12-31,Active,950',
+  'U55555GJ2017PTC000005,Sparse Fields Co,,,,Active,',
+  'U11111MH2020PTC000001,Duplicate CIN Company,,Delhi,2022-05-05,Active,100000',
+  'U66666MH2020PTC000006,"Quoted ""Name"" Private Limited",,Maharashtra,2020-02-29,Active,250000',
+].join('\n');
+
+export const SYNTHETIC_COMPANIES: CompanyRecord[] = [
+  {
+    id: 'U11111MH2020PTC000001',
+    rowNumber: 1,
+    companyNumber: 'U11111MH2020PTC000001',
+    name: 'Acme Exports Private Limited',
+    oldName: 'Old Acme Pvt Ltd',
+    state: 'Maharashtra',
+    incorporated: '2020-01-15',
+    status: 'Active',
+    paidUpCapitalInr: 12500000,
+    rawPaidUpCapitalInr: '12500000',
+    hasMissingFields: false,
+  },
+  {
+    id: 'U22222DL2019PTC000002',
+    rowNumber: 2,
+    companyNumber: 'U22222DL2019PTC000002',
+    name: 'Beta Logistics (India) Limited',
+    oldName: '',
+    state: 'Delhi',
+    incorporated: '2019-07-04',
+    status: 'Strike Off',
+    paidUpCapitalInr: 47400000,
+    rawPaidUpCapitalInr: '47400000',
+    hasMissingFields: false,
+  },
+  {
+    id: 'U33333MH2018PTC000003',
+    rowNumber: 3,
+    companyNumber: 'U33333MH2018PTC000003',
+    name: 'Beta Logistics Limited',
+    oldName: 'Acme Exports Private Limited',
+    state: 'Maharashtra',
+    incorporated: '2018-04-01',
+    status: 'Amalgamated',
+    paidUpCapitalInr: 200000,
+    rawPaidUpCapitalInr: '200000',
+    hasMissingFields: false,
+  },
+];
