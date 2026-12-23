@@ -16,19 +16,6 @@ interface CompanyResultCardProps {
   onArrowNav: (cardIndex: number, direction: 'up' | 'down') => void;
 }
 
-function getLabelStyle(label: string): string {
-  if (label === 'Matched previous name' || label === 'Previous name') {
-    return 'border-[var(--color-brand-soft-border)] bg-[var(--color-brand-soft)] text-[var(--color-brand-soft-text)]';
-  }
-  if (label === 'Close match, check spelling') {
-    return 'border-[var(--color-warning-border)] bg-[var(--color-warning-bg)] text-[var(--color-warning-text)]';
-  }
-  if (label === 'Company number match') {
-    return 'border-[var(--color-status-amalg-border)] bg-[var(--color-status-amalg-bg)] text-[var(--color-status-amalg-text)]';
-  }
-  return 'border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-text-secondary)]';
-}
-
 export function CompanyResultCard({
   item,
   cardIndex,
@@ -63,16 +50,9 @@ export function CompanyResultCard({
       }`}
     >
       <div className="flex w-full flex-1 flex-col gap-2.5">
-        {/* Top row: status badge + match label */}
+        {/* Top row: status badge */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <StatusBadge status={company.status} />
-          {match && (
-            <span
-              className={`inline-flex items-center rounded-[var(--radius-sm)] border px-1.5 py-0.5 text-[11px] font-medium leading-[1.15] ${getLabelStyle(match.label)}`}
-            >
-              {match.label}
-            </span>
-          )}
         </div>
 
         {/* Company identity & former name */}

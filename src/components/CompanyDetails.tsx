@@ -142,11 +142,6 @@ export function CompanyDetails({ item, onClose }: CompanyDetailsProps) {
         {/* Header */}
         <div className="flex items-start justify-between gap-3 border-b border-[var(--color-border)] px-5 py-4">
           <div className="min-w-0 space-y-2">
-            {match && (
-              <span className="inline-flex items-center rounded-[var(--radius-sm)] border border-[var(--color-brand-soft-border)] bg-[var(--color-brand-soft)] px-2 py-0.5 text-[11.5px] font-medium text-[var(--color-brand-soft-text)]">
-                {match.label}
-              </span>
-            )}
             <h2
               id="company-details-title"
               className="break-words text-[18px] font-semibold leading-[1.3] text-[var(--color-text)]"

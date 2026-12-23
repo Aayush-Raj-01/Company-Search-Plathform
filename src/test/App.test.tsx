@@ -179,9 +179,7 @@ describe('App integration', () => {
     expect(
       screen.getAllByText('Quillon Agro India Private Limited').length,
     ).toBeGreaterThan(0);
-    expect(
-      screen.getAllByText('Matched previous name').length,
-    ).toBeGreaterThan(0);
+    expect(screen.queryByText('Matched previous name')).not.toBeInTheDocument();
     expect(screen.getAllByText(/Previously:/i).length).toBeGreaterThan(0);
 
     fireEvent.click(screen.getByRole('button', { name: /clear search query/i }));

@@ -140,13 +140,6 @@
   color: var(--color-row-hover-highlight-text);
 }
 
-.company-row:hover .row-match-pill,
-.company-row:focus-visible .row-match-pill {
-  background-color: var(--color-row-hover-pill-bg);
-  border-color: var(--color-row-hover-pill-border);
-  color: var(--color-row-hover-pill-text);
-}
-
 .company-row:hover .status-badge,
 .company-row:focus-visible .status-badge {
   background-color: var(--color-row-hover-pill-bg) !important;

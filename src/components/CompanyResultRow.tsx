@@ -16,19 +16,6 @@ interface CompanyResultRowProps {
   onArrowNav: (rowIndex: number, direction: 'up' | 'down') => void;
 }
 
-function getLabelStyle(label: string): string {
-  if (label === 'Matched previous name' || label === 'Previous name') {
-    return 'border-[var(--color-brand-soft-border)] bg-[var(--color-brand-soft)] text-[var(--color-brand-soft-text)]';
-  }
-  if (label === 'Close match, check spelling') {
-    return 'border-[var(--color-warning-border)] bg-[var(--color-warning-bg)] text-[var(--color-warning-text)]';
-  }
-  if (label === 'Company number match') {
-    return 'border-[var(--color-status-amalg-border)] bg-[var(--color-status-amalg-bg)] text-[var(--color-status-amalg-text)]';
-  }
-  return 'border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-text-secondary)]';
-}
-
 export function CompanyResultRow({
   item,
   rowIndex,
@@ -96,16 +83,6 @@ export function CompanyResultRow({
                 text={company.oldName}
                 ranges={matchedOldName ? match.oldNameHighlights : []}
               />
-            </div>
-          )}
-
-          {match && (
-            <div className="pt-0.5">
-              <span
-                className={`row-match-pill inline-flex items-center rounded-[var(--radius-sm)] border px-1.5 py-0.5 text-[11px] font-medium leading-[1.15] transition-colors ${getLabelStyle(match.label)}`}
-              >
-                {match.label}
-              </span>
             </div>
           )}
         </div>
